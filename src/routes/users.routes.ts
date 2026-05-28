@@ -1,14 +1,15 @@
-const express = require("express");
-const router = express.Router();
-const authMiddleware = require("../middlewares/auth.middleware");
-const tokenMiddleware = require("../middlewares/token.middleware");
-const {
+import { Router } from "express";
+import authMiddleware from "../middlewares/auth.middleware";
+import tokenMiddleware from "../middlewares/token.middleware";
+import {
     getUsers,
     getUserById,
     createUser,
     updateUser,
     deleteUser,
-} = require("../controllers/users.controller");
+} from "../controllers/users.controller";
+
+const router = Router();
 
 router.use(authMiddleware);
 
@@ -18,4 +19,4 @@ router.post("/", tokenMiddleware, createUser);
 router.put("/:id", tokenMiddleware, updateUser);
 router.delete("/:id", tokenMiddleware, deleteUser);
 
-module.exports = router;
+export default router;
